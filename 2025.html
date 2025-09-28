@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>2025 – Challenge Ahead</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root{
+      --cyan:#22d3ee;
+      --cyan-strong:#06b6d4;
+      --card-bg: rgba(3,18,34,0.55);
+      --card-border: rgba(34,211,238,0.16);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+      background:
+        radial-gradient(1200px 600px at 10% 10%, rgba(34,211,238,0.03), transparent 6%),
+        radial-gradient(900px 400px at 90% 80%, rgba(34,211,238,0.02), transparent 10%),
+        linear-gradient(180deg,#000814 0%, #001a33 45%, #000814 100%);
+      color:#e6f7fb;
+      padding:32px;
+      text-align:center;
+    }
+
+    .page{
+      width:100%;
+      max-width:940px;
+      border-radius:18px;
+      padding:28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: 0 10px 40px rgba(2,6,23,0.6), 0 2px 6px rgba(34,211,238,0.03) inset;
+      border: 1px solid rgba(255,255,255,0.02);
+      backdrop-filter: blur(6px) saturate(120%);
+    }
+
+    h1{
+      margin:0 0 6px 0;
+      font-size: clamp(26px, 4.2vw, 44px);
+      color:var(--cyan);
+      text-shadow: 0 0 18px rgba(34,211,238,0.18);
+      letter-spacing: -0.02em;
+    }
+
+    .date{
+      color:#9fbfcc;
+      margin-bottom:18px;
+      font-size:15px;
+    }
+
+    .card{
+      background: var(--card-bg);
+      border-radius:14px;
+      border: 1px solid var(--card-border);
+      padding:20px;
+      margin-top: 8px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+    }
+
+    .desc{
+      color:#d6f8ff;
+      font-size:15px;
+      line-height:1.6;
+      margin-bottom:18px;
+    }
+
+    .small-note{
+      margin-top:10px;color:#96cfe0;font-size:13px;
+    }
+
+    .back{display:inline-block;margin-top:18px;color:#bfeef9;text-decoration:none;
+      border:1px solid rgba(191,238,249,0.06);padding:8px 14px;border-radius:999px;}
+  </style>
+</head>
+<body>
+  <div class="page">
+    <h1>2025 — The Challenge Ahead</h1>
+    <div class="date">2025</div>
+
+    <div class="card">
+      <div class="desc">
+        In 2025, exciting challenges and opportunities await. 
+        While no video is available for this year yet, this page highlights upcoming goals, events, or hypothetical scenarios. 
+        Stay tuned for future updates!
+      </div>
+
+      <div class="small-note">
+        Tip: This section can later be updated with multimedia or interactive content as 2025 unfolds.
+      </div>
+
+      <a class="back" href="timeline.html">⬅ Back to Timeline</a>
+    </div>
+  </div>
+</body>
+</html>

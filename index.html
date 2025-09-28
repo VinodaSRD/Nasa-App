@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISS 25th Anniversary App</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #001a33 0%, #000814 100%);
+    color: #e6f7fb;
+    overflow-x: hidden;
+  }
+
+  /* Header */
+  header {
+    text-align: center;
+    padding: 80px 20px 40px 20px;
+    background: radial-gradient(circle at top, #001a33 0%, #000814 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  header h1 {
+    font-size: 4vw;
+    color: #22d3ee;
+    text-shadow: 0 0 15px rgba(34,211,238,0.5);
+    margin-bottom: 20px;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { text-shadow: 0 0 15px #22d3ee, 0 0 30px #06b6d4; }
+    to { text-shadow: 0 0 25px #06b6d4, 0 0 50px #22d3ee; }
+  }
+
+  header p {
+    font-size: 1.3rem;
+    color: #bfeef9;
+    margin-bottom: 50px;
+    animation: fadeIn 2s ease-in-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Main Cards */
+  .cards {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 40px;
+    padding: 0 20px 80px 20px;
+  }
+
+  .card {
+    background: rgba(3,18,34,0.8);
+    border: 1px solid rgba(34,211,238,0.3);
+    border-radius: 18px;
+    width: 250px;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: 0.4s;
+    cursor: pointer;
+    box-shadow: 0 0 30px rgba(34,211,238,0.2);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    transform: translateY(-10px) scale(1.05);
+    box-shadow: 0 0 60px rgba(34,211,238,0.5);
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, #22d3ee20, transparent 70%);
+    top: -50%;
+    left: -50%;
+    transition: transform 0.5s;
+  }
+
+  .card:hover::before {
+    transform: rotate(45deg) translate(30%,30%);
+  }
+
+  .card h3 {
+    color: #22d3ee;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+  }
+
+  .card p {
+    color: #bfeef9;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .card a {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 20px;
+    color: #96cfe0;
+    font-size: 0.9rem;
+    border-top: 1px solid rgba(34,211,238,0.2);
+  }
+
+  /* Responsive */
+  @media(max-width: 768px) {
+    .cards { flex-direction: column; align-items: center; gap: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>ISS 25th Anniversary App</h1>
+  <p>Welcome to our NASA Space App Challenge project – celebrating 25 years of the International Space Station!</p>
+</header>
+
+<main class="cards">
+  <div class="card">
+    <h3>Timeline</h3>
+    <p>Discover the major milestones in ISS history from 1998 to present.</p>
+    <a href="timeline.html"></a>
+  </div>
+
+  <div class="card">
+    <h3>Virtual Tour</h3>
+    <p>Explore the ISS modules in 3D and learn how astronauts live and work in space.</p>
+    <a href="tour.html"></a>
+  </div>
+
+  <div class="card">
+    <h3>ISS Quiz</h3>
+    <p>Test your knowledge with a fun interactive quiz about the International Space Station.</p>
+    <a href="quiz.html"></a>
+  </div>
+</main>
+
+<footer>
+  &copy; 2025 ISS Exploration. All rights reserved.
+</footer>
+
+</body>
+</html>

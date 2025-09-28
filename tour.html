@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>ISS Virtual Tour - 3D Modules</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      --cyan: #22d3ee;
+      --cyan-strong: #06b6d4;
+      --card-bg: rgba(3,18,34,0.55);
+      --card-border: rgba(34,211,238,0.16);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Inter, "Segoe UI", Roboto, system-ui, -apple-system, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #000814 0%, #001a33 45%, #000814 100%);
+      color: #e6f7fb;
+      padding: 32px;
+      text-align: center;
+    }
+    h1 {
+      font-size: clamp(26px, 4.2vw, 44px);
+      color: var(--cyan);
+      text-shadow: 0 0 18px rgba(34,211,238,0.18);
+      margin-bottom: 16px;
+    }
+    .card-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .card {
+      background: var(--card-bg);
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      padding: 20px;
+      width: 250px;
+      box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+    }
+    .card h2 {
+      color: var(--cyan);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: #d6f8ff;
+    }
+    #modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.9);
+      justify-content: center;
+      align-items: center;
+      z-index: 1000;
+      flex-direction: column;
+    }
+    #modal iframe {
+      width: 80%;
+      height: 70%;
+      border: 0;
+      border-radius: 12px;
+    }
+    .close-btn {
+      margin-top: 20px;
+      background: var(--cyan);
+      color: #00121a;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .fallback-link {
+      margin-top: 10px;
+      color: var(--cyan);
+      text-decoration: underline;
+      font-weight: 600;
+    }
+    .back {
+      display: inline-block;
+      margin-top: 30px;
+      color: #bfeef9;
+      text-decoration: none;
+      border: 1px solid rgba(191,238,249,0.06);
+      padding: 8px 14px;
+      border-radius: 999px;
+    }
+  </style>
+</head>
+<body>
+  <h1>ISS Virtual Tour</h1>
+
+  <div class="card-container">
+    <div class="card" data-3d="https://sketchfab.com/models/b7d40d89fcbd4c998462380545f391b6/embed" data-link="https://sketchfab.com/models/b7d40d89fcbd4c998462380545f391b6">
+      <h2>Unity Module</h2>
+      <p>The Unity node is the connecting module of the ISS, linking U.S., Russian, Japanese, and European labs.</p>
+    </div>
+
+    <div class="card" data-3d="https://sketchfab.com/models/aaa82473b49f4dae9c7b242d757f2116/embed" data-link="https://sketchfab.com/models/aaa82473b49f4dae9c7b242d757f2116">
+      <h2>Columbus Module</h2>
+      <p>Columbus is Europe’s space laboratory where astronauts conduct experiments in microgravity.</p>
+    </div>
+
+    <div class="card" data-3d="https://sketchfab.com/models/8733ce856799462aa752fe954cf104fd/embed" data-link="https://sketchfab.com/models/8733ce856799462aa752fe954cf104fd">
+      <h2>Kibo Module</h2>
+      <p>Kibo is Japan’s science module, featuring a unique external platform for space experiments.</p>
+    </div>
+
+    <div class="card" data-3d="https://sketchfab.com/models/6e289a99dfaa4de3852637696ddaea54/embed" data-link="https://sketchfab.com/models/6e289a99dfaa4de3852637696ddaea54">
+      <h2>Zvezda Module</h2>
+      <p>Zvezda is the Service Module providing life support, living quarters, and operational control for the ISS.</p>
+    </div>
+  </div>
+
+  <!-- Modal 3D viewer -->
+  <div id="modal">
+    <iframe id="viewerFrame" src="" allow="autoplay; fullscreen; vr; xr-spatial-tracking" allowfullscreen></iframe>
+    <a href="#" target="_blank" id="fallbackLink" class="fallback-link">Open in new tab</a>
+    <button class="close-btn" id="closeBtn">Close</button>
+  </div>
+
+  <a class="back" href="index.html">⬅ Back to Homepage</a>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const modal = document.getElementById('modal');
+    const iframe = document.getElementById('viewerFrame');
+    const closeBtn = document.getElementById('closeBtn');
+    const fallbackLink = document.getElementById('fallbackLink');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        const url = card.getAttribute('data-3d');
+        const link = card.getAttribute('data-link');
+        iframe.src = url;
+        fallbackLink.href = link;
+        modal.style.display = 'flex';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    });
+
+    closeBtn.addEventListener('click', () => {
+      iframe.src = "";
+      modal.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

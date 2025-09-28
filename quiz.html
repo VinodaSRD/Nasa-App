@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ISS Quiz - Randomized</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(180deg, #000814 0%, #001a33 45%, #000814 100%);
+    color: #e6f7fb;
+    padding: 32px;
+    text-align: center;
+  }
+  h1 { color: #22d3ee; text-shadow: 0 0 10px rgba(34,211,238,0.5);}
+  .quiz-container {
+    max-width: 600px;
+    margin: 30px auto;
+    background: rgba(3,18,34,0.7);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid rgba(34,211,238,0.2);
+  }
+  .question { font-size: 18px; margin-bottom: 20px; }
+  .options button {
+    display: block;
+    width: 100%;
+    margin: 8px 0;
+    padding: 10px;
+    font-size: 16px;
+    background: rgba(34,211,238,0.1);
+    color: #e6f7fb;
+    border: 1px solid rgba(34,211,238,0.3);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+  .options button:hover { background: rgba(34,211,238,0.3); }
+  .result { font-size: 18px; margin-top: 20px; }
+  .correct-answer { color: #06b6d4; }
+  .back-home {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 18px;
+    background: #00e1ff;
+    color: black;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    transition: 0.3s;
+  }
+  .back-home:hover { background: white; color: black; }
+</style>
+</head>
+<body>
+
+<h1>ISS Quiz - Randomized</h1>
+<div class="quiz-container">
+  <div id="quiz">
+    <div class="question" id="question"></div>
+    <div class="options" id="options"></div>
+  </div>
+  <div id="result" class="result" style="display:none;"></div>
+  <a href="index.html" class="back-home">⬅ Back to Home</a>
+</div>
+
+<script>
+const quizData = [
+  {q:"When was the International Space Station (ISS) launched?", options:["1998","2000","2005","2010"], answer:"1998"},
+  {q:"Which module connects U.S., Russian, Japanese, and European labs?", options:["Unity","Columbus","Kibo","Zvezda"], answer:"Unity"},
+  {q:"Which module is Europe’s space laboratory?", options:["Unity","Columbus","Kibo","Zvezda"], answer:"Columbus"},
+  {q:"Which module belongs to Japan and has an external platform?", options:["Unity","Columbus","Kibo","Zvezda"], answer:"Kibo"},
+  {q:"Which module provides life support and living quarters?", options:["Unity","Columbus","Kibo","Zvezda"], answer:"Zvezda"},
+  {q:"How many crew members usually live on the ISS?", options:["3","6","9","12"], answer:"6"},
+  {q:"Which country contributed the Destiny Lab module?", options:["Russia","Japan","USA","Europe"], answer:"USA"},
+  {q:"The ISS orbits Earth approximately every:", options:["24 hours","90 minutes","2 hours","12 hours"], answer:"90 minutes"},
+  {q:"Which module is used for docking spacecraft?", options:["Unity","Columbus","Kibo","Zvezda"], answer:"Unity"},
+  {q:"Which lab module is primarily for scientific research?", options:["Unity","Columbus","Kibo","Zvezda"], answer:"Columbus"}
+];
+
+// Shuffle function
+function shuffle(array){
+  for(let i = array.length-1; i>0; i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [array[i], array[j]] = [array[j], array[i]];
+  }
+  return array;
+}
+
+let shuffledQuiz = shuffle([...quizData]); // Randomized question order
+let current = 0, score = 0, userAnswers = [];
+
+const questionEl = document.getElementById('question');
+const optionsEl = document.getElementById('options');
+const resultEl = document.getElementById('result');
+
+function loadQuestion(){
+  if(current >= shuffledQuiz.length){
+    showResult();
+    return;
+  }
+  const q = shuffledQuiz[current];
+  questionEl.textContent = `Q${current+1}: ${q.q}`;
+  optionsEl.innerHTML = '';
+  const shuffledOptions = shuffle([...q.options]);
+  shuffledOptions.forEach(opt=>{
+    const btn = document.createElement('button');
+    btn.textContent = opt;
+    btn.onclick = () => selectAnswer(opt);
+    optionsEl.appendChild(btn);
+  });
+}
+
+function selectAnswer(ans){
+  userAnswers.push(ans);
+  if(ans === shuffledQuiz[current].answer) score++;
+  current++;
+  loadQuestion();
+}
+
+function showResult(){
+  document.getElementById('quiz').style.display = 'none';
+  let html = `<h2>Your Score: ${score} / ${shuffledQuiz.length}</h2><hr>`;
+  html += '<h3>Correct Answers:</h3><ol>';
+  shuffledQuiz.forEach((q,i)=>{
+    html += `<li>${q.q}<br>Correct Answer: <span class="correct-answer">${q.answer}</span></li><br>`;
+  });
+  html += '</ol>';
+  resultEl.innerHTML = html;
+  resultEl.style.display = 'block';
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
